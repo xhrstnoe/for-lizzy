@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8df">
+<meta name="description" content="A little sunshine-filled birthday surprise, made especially for Lizzy.">
+<title>A Little Sunshine for Lizzy ☀️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{--butter:#f7d96b;--sun:#f3c943;--cream:#fff9e8;--paper:#fffdf6;--ink:#393528;--muted:#81795f;--line:#eee3c4;--peach:#f7c7a7;--green:#cbd8a7;--shadow:0 18px 55px rgba(104,83,25,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{
+ margin:0;
+ color:var(--ink);
+ font-family:'Plus Jakarta Sans',sans-serif;
+ overflow-x:hidden;
+ background-color:#fff0b5;
+ background-image:
+   radial-gradient(ellipse at 12% 8%, #fffbe9 0%, rgba(255,251,233,0) 43%),
+   radial-gradient(ellipse at 88% 18%, #ffe18a 0%, rgba(255,225,138,0) 39%),
+   radial-gradient(ellipse at 50% 100%, #ffedb0 0%, rgba(255,237,176,0) 48%),
+   linear-gradient(132deg,#fff9e6 0%,#fff2c5 48%,#ffe9a6 100%);
+ background-attachment:fixed;
+}
+button,input{font:inherit}button{cursor:pointer}
+.site{min-height:100svh;position:relative;overflow:hidden}
+.grain{display:none}
+.blob{position:absolute;border-radius:50%;filter:blur(1px);opacity:.48;pointer-events:none}
+.blob.one{width:260px;height:260px;background:#f8e7a9;top:-110px;right:-90px}.blob.two{width:190px;height:190px;background:#f6d7bd;bottom:5%;left:-110px}
+main{position:relative;z-index:1;max-width:900px;margin:auto;padding:24px 20px 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:7px 0 24px}
+.brand{font:800 13px 'Plus Jakarta Sans';letter-spacing:.04em}.brand span{color:#b18b20}
+.pill{border:1px solid var(--line);background:#fffdf4;border-radius:99px;padding:8px 12px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em}
+.view{display:none;animation:rise .55s ease both}.view.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero{text-align:center;padding:clamp(35px,8vh,78px) 0 45px}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#a88a31}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif}
+h1{font-size:clamp(42px,9vw,78px);line-height:.99;letter-spacing:-.055em;margin:18px 0 18px;font-weight:900}
+h1 em{font-style:normal;color:#c39a22}
+.lead{font-size:clamp(15px,2.4vw,18px);line-height:1.75;color:var(--muted);max-width:550px;margin:0 auto 28px}
+.sunflower{font-size:clamp(64px,12vw,100px);display:inline-block;filter:drop-shadow(0 9px 8px #e8d28b);animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(5deg)}}
+.btn{border:0;border-radius:99px;background:var(--ink);color:#fffdf4;padding:15px 23px;font-weight:800;box-shadow:0 8px 0 #d8cda9;transition:.2s;display:inline-flex;align-items:center;gap:10px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 0 #d8cda9}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #d8cda9}
+.btn.secondary{background:#fffdf4;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.center{text-align:center}.section-head{text-align:center;padding:35px 0 25px}
+.section-head h2{font-size:clamp(32px,6vw,50px);letter-spacing:-.04em;margin:10px 0}
+.section-head p{color:var(--muted);line-height:1.7;max-width:550px;margin:auto}
+.card{background:rgba(255,253,246,.88);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}
+.reveal-card{max-width:650px;margin:25px auto;text-align:center;position:relative}
+.reveal-card:before{content:'✦';position:absolute;top:18px;left:22px;color:#d2ad3d}.reveal-card:after{content:'✦';position:absolute;bottom:18px;right:22px;color:#d2ad3d}
+.big-name{font:800 clamp(34px,7.5vw,60px) 'Plus Jakarta Sans';letter-spacing:-.05em;margin:10px 0;color:#b68d1b}
+.subline{color:var(--muted);line-height:1.8}
+.progress{height:4px;background:#eee5ce;border-radius:10px;overflow:hidden;margin:0 auto 25px;max-width:420px}.progress span{display:block;height:100%;width:0;background:var(--sun);transition:width .35s}
+.quiz{max-width:620px;margin:0 auto}.q-count{font-size:11px;color:#a38a42;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.question{font:900 clamp(23px,5vw,32px) 'Plus Jakarta Sans';line-height:1.2;margin:12px 0 20px}
+.answers{display:grid;gap:10px}.answer{border:1px solid var(--line);border-radius:16px;background:#fffdf7;text-align:left;padding:15px 17px;color:var(--ink);font-weight:700;transition:.18s}
+.answer:hover{border-color:#d7b84f;transform:translateY(-1px);background:#fff9e5}.answer.selected{background:#fff0b8;border-color:#d9b33c}
+.feedback{min-height:27px;margin:15px 0 4px;color:#8e7428;font-weight:700;font-size:14px}
+.navrow{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.gallery-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.upload{display:inline-flex;align-items:center;gap:8px;background:#fffdf4;border:1px dashed #cdb66e;padding:12px 16px;border-radius:99px;font-size:13px;font-weight:800;color:#75602a;cursor:pointer}
+.upload input{display:none}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.photo{min-height:180px;border-radius:18px;background:#f7edcf;border:1px solid var(--line);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:#9b8751;font-size:13px}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo .placeholder{position:relative;z-index:1}.photo input{display:none}
+.photo .remove{position:absolute;right:8px;top:8px;z-index:2;border:0;border-radius:50%;width:28px;height:28px;background:#fffdf0;color:#594c2a}
+.photo-caption{position:absolute;bottom:0;left:0;right:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(35,29,13,.65));color:white;text-align:left;font-size:12px;font-weight:700;z-index:1}
+.gallery-note{text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+.letter{max-width:680px;margin:15px auto;background:#fffdf7;border:1px solid #efe3c1;border-radius:8px 26px 26px 26px;padding:clamp(23px,5vw,48px);box-shadow:var(--shadow);position:relative}
+.letter:before{content:'A NOTE FOR YOU';font-size:10px;letter-spacing:.2em;font-weight:800;color:#b3984c}
+.letter h3{font-size:28px;margin:17px 0;color:#a98219}.letter p{line-height:1.95;color:#625b49;font-size:15px}
+.signature{font:800 21px 'Plus Jakarta Sans';color:#a98219;margin-top:25px}
+.final-sun{font-size:74px;animation:bob 3s infinite}
+.footer{text-align:center;color:#a49a7d;font-size:11px;padding:40px 0 0;letter-spacing:.05em}
+.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;font-size:18px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@media(max-width:600px){main{padding:17px 16px 55px}.topbar{padding-bottom:10px}.gallery{grid-template-columns:repeat(2,1fr)}.photo{min-height:155px}.hero{padding-top:45px}.card{border-radius:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* === SUNSHINE MOTION SYSTEM: silky, tactile, responsive === */
+:root{--ease-silky:cubic-bezier(.22,1,.36,1);--ease-pop:cubic-bezier(.2,.85,.25,1.25)}
+.view{display:none;opacity:0;transform:translateY(12px) scale(.992)}
+.view.active{display:block;animation:pageEnter .62s var(--ease-silky) both}
+.view.leaving{display:block!important;animation:pageExit .16s ease both;pointer-events:none}
+@keyframes pageEnter{0%{opacity:0;transform:translateY(22px) scale(.985);filter:blur(3px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pageExit{to{opacity:0;transform:translateY(-7px) scale(.995);filter:blur(2px)}}
+.hero .sunflower,.hero .final-sun{animation:sunPop .9s var(--ease-pop) both,bob 3.5s 1s ease-in-out infinite;transform-origin:50% 75%}
+@keyframes sunPop{0%{opacity:0;transform:scale(.35) rotate(-28deg)}70%{opacity:1;transform:scale(1.12) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+.view.active .eyebrow{animation:softDrop .55s .06s var(--ease-silky) both}
+.view.active h1,.view.active h2,.view.active .big-name{animation:softDrop .65s .1s var(--ease-silky) both}
+.view.active .lead,.view.active .section-head p{animation:softDrop .7s .18s var(--ease-silky) both}
+.view.active .card,.view.active .letter,.view.active .quiz{animation:cardBloom .7s .12s var(--ease-silky) both}
+@keyframes softDrop{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardBloom{0%{opacity:0;transform:translateY(20px) scale(.975)}70%{opacity:1;transform:translateY(-2px) scale(1.006)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.btn,.answer,.upload{position:relative;overflow:hidden;isolation:isolate;transition:transform .18s var(--ease-silky),box-shadow .2s var(--ease-silky),background-color .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-3px) scale(1.015)}
+.btn:active,.answer:active,.upload:active{transform:scale(.965)}
+.btn:focus-visible,.answer:focus-visible,.upload:focus-visible{outline:3px solid #d5b23e;outline-offset:4px}
+.ripple-wave{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.48);transform:scale(0);animation:rippleWave .58s ease-out forwards;z-index:-1}
+@keyframes rippleWave{to{transform:scale(2.8);opacity:0}}
+.answer{animation:answerIn .42s var(--ease-silky) both}
+.answer:nth-child(2){animation-delay:.045s}.answer:nth-child(3){animation-delay:.09s}.answer:nth-child(4){animation-delay:.135s}
+@keyframes answerIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.answer.selected{animation:answerSelect .32s var(--ease-pop) both;background:#fff0b8;border-color:#d9b33c}
+@keyframes answerSelect{50%{transform:scale(1.025)}}
+.progress span{transition:width .5s var(--ease-silky)}
+.photo{transition:transform .3s var(--ease-silky),box-shadow .3s var(--ease-silky);animation:photoEnter .55s var(--ease-silky) both}
+.photo:nth-child(2){animation-delay:.07s}.photo:nth-child(3){animation-delay:.14s}.photo:nth-child(4){animation-delay:.21s}.photo:nth-child(5){animation-delay:.28s}.photo:nth-child(6){animation-delay:.35s}
+.photo:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 13px 25px rgba(104,83,25,.14)}
+@keyframes photoEnter{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.letter{transform-origin:top center}
+.letter p{animation:letterLine .6s var(--ease-silky) both}
+.letter p:nth-of-type(2){animation-delay:.08s}.letter p:nth-of-type(3){animation-delay:.16s}.letter p:nth-of-type(4){animation-delay:.24s}.letter p:nth-of-type(5){animation-delay:.32s}.letter p:nth-of-type(6){animation-delay:.4s}
+@keyframes letterLine{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.floating-decor{position:fixed;z-index:0;pointer-events:none;opacity:0;animation:floatDrift var(--dur,12s) ease-in-out infinite;will-change:transform}
+@keyframes floatDrift{0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}50%{transform:translate3d(var(--dx,12px),-24px,0) rotate(10deg)}}
+.confetti{will-change:transform,opacity}
+@media(hover:none){.btn:hover,.photo:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .view.active,.view.leaving,.view.active *, .view.active *:before,.view.active *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;filter:none!important}
+ .floating-decor{display:none!important}
+}
+
+
+/* === REFINED TYPE + TIGHTER RHYTHM === */
+:root{--ink:#342f22;--muted:#766e58;--line:#eadfbf;--shadow:0 14px 38px rgba(150,112,20,.09)}
+h1,h2,h3,.brand,.big-name,.question,.signature{font-family:'Plus Jakarta Sans',sans-serif}
+h1{letter-spacing:-.065em;line-height:.96;margin:13px 0 13px}
+h2{letter-spacing:-.045em}
+h3{letter-spacing:-.035em}
+p{letter-spacing:-.012em}
+main{padding:17px 18px 54px}
+.topbar{padding:4px 0 16px}
+.hero{padding:clamp(27px,6vh,56px) 0 32px}
+.lead{line-height:1.62;margin-bottom:21px}
+.section-head{padding:24px 0 18px}
+.section-head h2{margin:7px 0;font-size:clamp(29px,5.7vw,46px)}
+.section-head p{line-height:1.6}
+.card{padding:clamp(17px,3.4vw,27px);border-radius:23px}
+.reveal-card{margin:18px auto}
+.big-name{margin:7px 0}
+.subline{line-height:1.65}
+.quiz{padding:22px}
+.question{margin:9px 0 16px;line-height:1.16}
+.answer{padding:13px 15px}
+.feedback{margin:11px 0 2px;min-height:23px}
+.navrow{margin-top:15px}
+.gallery-tools{margin:15px 0}
+.gallery{gap:9px;margin:17px 0}
+.photo{min-height:165px}
+.letter{padding:clamp(20px,4.5vw,39px)}
+.letter h3{margin:13px 0}
+.letter p{line-height:1.78;margin-bottom:13px;font-size:14px}
+.signature{margin-top:19px}
+.footer{padding-top:30px}
+@media(max-width:600px){
+ main{padding:13px 14px 43px}
+ .topbar{padding-bottom:12px}
+ .hero{padding-top:32px}
+ .section-head{padding:19px 0 15px}
+ .gallery{gap:8px}
+ .photo{min-height:145px}
+ .card{border-radius:19px}
+ .letter p{line-height:1.72}
+}
+
+</style>
+</head>
+<body>
+<div class="site">
+<div class="grain"></div><div class="blob one"></div><div class="blob two"></div>
+<main>
+  <header class="topbar"><div class="brand">A LITTLE <span>SUNSHINE</span> ☼</div><div class="pill">MADE WITH LOVE</div></header>
+
+  <section class="view active" id="welcome">
+    <div class="hero">
+      <div class="sunflower">🌼</div>
+      <div class="eyebrow">psst... may something for you</div>
+      <h1>A little surprise<br>for <em>Lizzy.</em></h1>
+      <p class="lead">Hi, beh! I made a tiny corner of the internet just for you. Walang pressure, just good vibes, a little kulit, and lots of love. Ready ka na ba?</p>
+      <button class="btn" onclick="go('birthday')">Open your surprise <span>↗</span></button>
+      <p style="font-size:12px;color:#a49a7d;margin-top:23px">best opened with a little bit of kilig and a lot of curiosity</p>
+    </div>
+  </section>
+
+  <section class="view" id="birthday">
+    <div class="section-head"><div class="eyebrow">today is all about you</div><h2>Happiest birthday,</h2><div class="big-name">Lizzy! ☀️</div><p>Liz Anthonette Abarico, this little sunshine-filled space is yours today. I hope your day feels as warm, lovely, and bright as the happiness you bring to the people around you.</p></div>
+    <div class="card reveal-card"><div style="font-size:43px">🎂 🌷 ✨</div><h2 style="font-size:27px;margin:13px 0">Another year of being wonderfully you.</h2><p class="subline">More reasons to laugh until your stomach hurts, more little adventures, more memories, and more moments that remind you how loved you are.</p><p style="font-weight:800;color:#a98219;margin:18px 0 0">You deserve all the soft and beautiful things, beh.</p></div>
+    <div class="center"><button class="btn" onclick="go('quiz')">Okay, let's have some fun <span>♡</span></button></div>
+  </section>
+
+  <section class="view" id="quiz">
+    <div class="section-head"><div class="eyebrow">a tiny personality check</div><h2>Very important quiz.</h2><p>Let's see if you can get through this extremely unserious examination. Walang bagsak dito, promise. 😌</p></div>
+    <div class="progress"><span id="progressFill"></span></div>
+    <div class="card quiz">
+      <div class="q-count" id="qCount">QUESTION 01 / 04</div>
+      <div class="question" id="question">Loading...</div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="navrow"><button class="btn" id="nextQuestion" onclick="nextQ()" disabled>Lock in answer ↗</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="memories">
+    <div class="section-head"><div class="eyebrow">little moments, big memories</div><h2>Our little memory corner.</h2><p>Some moments are too precious to stay buried in the camera roll. Add your favorite photos here and make this page even more yours.</p></div>
+    <div class="gallery-tools">
+      <label class="upload">＋ Add our photos <input id="photoUpload" type="file" accept="image/*" multiple></label>
+      <span class="pill" id="photoCount">0 PHOTOS ADDED</span>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="photo"><div class="placeholder">🌼<br><br>Our first photo here?</div></div>
+      <div class="photo"><div class="placeholder">📸<br><br>A favorite memory</div></div>
+      <div class="photo"><div class="placeholder">💛<br><br>One for the camera roll</div></div>
+    </div>
+    <p class="gallery-note">Tip: choose multiple photos at once. They stay in this page while it's open; selected photos are not uploaded anywhere.</p>
+    <div class="center" style="margin-top:25px"><button class="btn" onclick="go('letter')">One last thing, beh <span>♡</span></button></div>
+  </section>
+
+  <section class="view" id="letter">
+    <div class="section-head"><div class="eyebrow">a little something from me to you</div><h2>For my Lizzy,</h2><p>Okay, senti mode muna. Please bear with me. 🥹</p></div>
+    <article class="letter">
+      <h3>Dear Lizzy,</h3>
+      <p>Happy, happy birthday, beh! 💛</p>
+      <p>I'm really glad that what started as a casual friendship turned into something I get to call a best-friendship. More than a year of knowing you, and almost a year of being besties — ang dami na rin nating little moments na I genuinely treasure.</p>
+      <p>I hope you never forget how special you are. Your warmth, sweetness, kindness, soft heart, and that laugh of yours that can make even an ordinary moment feel so much lighter — those are just some of the things that make you, <em>you</em>. Please keep that beautiful light, but remember that you don't always have to be the sunshine for everyone. You deserve care, gentleness, and happiness, too.</p>
+      <p>I hope this new chapter brings you more reasons to laugh, people who make you feel safe and appreciated, opportunities that excite you, and days that feel a little kinder. When things get messy, I hope you give yourself the same patience and understanding you so freely give others.</p>
+      <p>Thank you for being my bestie. Thank you for the kulit, the kwentos, the laughter, and the memories we already have — and for all the ones we haven't made yet. Here's to more random conversations, unforgettable tawa moments, and friendship memories na babalikan natin someday.</p>
+      <p>Enjoy your day, beh. You are loved, celebrated, and appreciated. I’m always rooting for you. 🌼</p>
+      <div class="signature">With lots of love,<br>your bestie ♡</div>
+    </article>
+    <div class="center"><button class="btn" onclick="go('final')">There's one more surprise <span>✦</span></button></div>
+  </section>
+
+  <section class="view" id="final">
+    <div class="hero">
+      <div class="final-sun">🌻</div>
+      <div class="eyebrow">a final little reminder</div>
+      <h1>Keep <em>shining,</em><br>Lizzy.</h1>
+      <p class="lead">The world is a little brighter with you in it. I hope this year is gentle with your heart and generous with your dreams.</p>
+      <div class="card" style="max-width:540px;margin:25px auto"><div style="font-size:30px">💌</div><h2 style="font-size:25px;margin:10px 0">P.S. Beh...</h2><p class="subline" style="margin-bottom:0">This website may be small, but the appreciation behind it isn't. Happy birthday ulit. ILY, bestie! 💛</p></div>
+      <button class="btn" onclick="celebrate()">Celebrate one more time 🎉</button>
+    </div>
+  </section>
+  <footer class="footer">MADE ESPECIALLY FOR LIZ ANTHONETTE ABARICO · WITH ☀️</footer>
+</main>
+</div>
+<script>
+const views=['welcome','birthday','quiz','memories','letter','final'];
+let navigationLock=false;
+function go(id){
+ if(navigationLock || !document.getElementById(id)?.classList.contains('view'))return;
+ const current=document.querySelector('.view.active');
+ if(current?.id===id)return;
+ navigationLock=true;
+ if(current){
+   current.classList.add('leaving');
+   setTimeout(()=>{
+     current.classList.remove('active','leaving');
+     activateView(id);
+   },150);
+ }else activateView(id);
+ function activateView(nextId){
+   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active','leaving'));
+   document.getElementById(nextId).classList.add('active');
+   window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+   if(nextId==='birthday'||nextId==='final')sprinkle(nextId==='final'?42:24);
+   setTimeout(()=>navigationLock=false,640);
+ }
+}
+const questions=[
+ {q:"Anong superpower ni Lizzy ang hindi dapat mawala?",a:["Making people feel warm and welcome","Finding the best snacks","Laughing at the most random things","All of the above, obviously"],correct:3,feedback:"Correct answer: all of the above. Walang debate. 🌼"},
+ {q:"Anong bagay ang bagay sa isang soft-hearted sunshine like her?",a:["A day full of peace and happiness","A lifetime supply of good food","People who appreciate her heart","YES. LAHAT. NEXT QUESTION."],correct:3,feedback:"Exactly. She deserves the whole package. 💛"},
+ {q:"Kapag biglang nagiging sobrang funny ang moment, what's the likely outcome?",a:["A polite little chuckle","A serious academic discussion","Grabe ang tawa, hindi na makahinga","Everyone suddenly becomes quiet"],correct:2,feedback:"The laugh is part of the experience. HAHAHA. 😂"},
+ {q:"What's the official birthday wish for Lizzy?",a:["More happy memories","More reasons to laugh","More love, growth, and beautiful days","All of these, and even more"],correct:3,feedback:"Perfect. Only the best for our birthday girl. 🎂"}
+];
+let qi=0,chosen=-1;
+function renderQ(){let q=questions[qi];chosen=-1;document.getElementById('qCount').textContent=`QUESTION ${String(qi+1).padStart(2,'0')} / 04`;document.getElementById('question').textContent=q.q;document.getElementById('progressFill').style.width=(qi/4*100)+'%';document.getElementById('feedback').textContent='';document.getElementById('nextQuestion').disabled=true;document.getElementById('nextQuestion').textContent=qi===3?'See your results ↗':'Lock in answer ↗';document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="choose(${i})">${a}</button>`).join('')}
+function choose(i){chosen=i;document.querySelectorAll('.answer').forEach((b,n)=>b.classList.toggle('selected',n===i));document.getElementById('feedback').textContent=questions[qi].feedback;document.getElementById('nextQuestion').disabled=false}
+function nextQ(){if(chosen<0)return;if(qi<3){qi++;renderQ()}else{document.getElementById('progressFill').style.width='100%';document.getElementById('question').textContent='RESULT: certified Lizzy sunshine. ☀️';document.getElementById('answers').innerHTML='<div class="card" style="text-align:center;background:#fff8dc"><div style="font-size:42px">🏆</div><h3 style="margin:8px">100% birthday-girl energy</h3><p class="subline">You passed with flying colors. (The examiner is very biased. It is Lizzy’s birthday.)</p></div>';document.getElementById('feedback').textContent='';document.getElementById('nextQuestion').textContent='Continue to our memories ↗';document.getElementById('nextQuestion').onclick=()=>go('memories')}}
+renderQ();
+
+// Tactile click feedback inspired by the Test Analysis Tool interaction system.
+document.addEventListener('pointerdown',event=>{
+ const target=event.target.closest('.btn,.answer,.upload');
+ if(!target || event.button!==0)return;
+ const rect=target.getBoundingClientRect();
+ const size=Math.max(rect.width,rect.height)*.72;
+ const wave=document.createElement('span');
+ wave.className='ripple-wave';
+ wave.style.width=wave.style.height=size+'px';
+ wave.style.left=(event.clientX-rect.left-size/2)+'px';
+ wave.style.top=(event.clientY-rect.top-size/2)+'px';
+ target.append(wave);
+ setTimeout(()=>wave.remove(),650);
+},{passive:true});
+
+// Lightweight ambient daisy/sparkle drift. Decorative only; never blocks taps.
+(function addAmbientDecor(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const symbols=['✦','✿','·','✧'];
+ for(let i=0;i<9;i++){
+   const node=document.createElement('span');
+   node.className='floating-decor';
+   node.textContent=symbols[i%symbols.length];
+   node.style.left=(5+Math.random()*90)+'vw';
+   node.style.top=(8+Math.random()*84)+'vh';
+   node.style.fontSize=(12+Math.random()*13)+'px';
+   node.style.color=i%2?'#d2b24b':'#d9a88a';
+   node.style.setProperty('--dur',(10+Math.random()*9)+'s');
+   node.style.setProperty('--dx',(Math.random()*28-14)+'px');
+   node.style.animationDelay=(-Math.random()*12)+'s';
+   document.body.append(node);
+ }
+})();
+
+const upload=document.getElementById('photoUpload');
+upload.addEventListener('change',e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));if(!files.length)return;const gallery=document.getElementById('gallery');if(gallery.querySelector('.placeholder'))gallery.innerHTML='';files.forEach(file=>{const url=URL.createObjectURL(file);const item=document.createElement('div');item.className='photo';const img=document.createElement('img');img.src=url;img.alt='A memory with Lizzy';const remove=document.createElement('button');remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label','Remove photo');remove.onclick=()=>{URL.revokeObjectURL(url);item.remove();updateCount()};const caption=document.createElement('div');caption.className='photo-caption';caption.textContent='A little moment to remember ♡';item.append(img,caption,remove);gallery.append(item)});updateCount();upload.value=''});
+function updateCount(){const n=document.querySelectorAll('#gallery .photo img').length;document.getElementById('photoCount').textContent=n+' PHOTO'+(n===1?'':'S')+' ADDED'}
+function sprinkle(n){const bits=['✦','✿','♡','·','🌼'];for(let i=0;i<n;i++){const el=document.createElement('div');el.className='confetti';el.textContent=bits[Math.floor(Math.random()*bits.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(3+Math.random()*3)+'s';el.style.opacity=.45+Math.random()*.5;document.body.append(el);setTimeout(()=>el.remove(),6500)}}
+function celebrate(){sprinkle(65);window.scrollTo({top:0,behavior:'smooth'})}
+</script>
+</body>
+</html>
